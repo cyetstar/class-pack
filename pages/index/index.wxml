@@ -1,0 +1,48 @@
+<view class="container">
+  <!-- 背景图片层 -->
+  <image class="bg-image" src="/images/bg.jpg" mode="aspectFill"></image>
+  
+  <!-- 自定义导航栏 -->
+  <view class="custom-navbar" style="padding-top: {{statusBarHeight}}px;">
+    <view class="navbar-content">
+      <text class="navbar-title"></text>
+    </view>
+  </view>
+  
+  <!-- 背景图片上的功能按钮 -->
+  <view class="floating-buttons">
+    <!-- 时间表 - 课程录入 -->
+    <view 
+      class="floating-btn schedule-btn"
+      style="top: {{clickAreas.schedule.top}}; left: {{clickAreas.schedule.left}};"
+      bindtap="goToCourse"
+    >
+      <image class="btn-bg-image" src="/images/btn.png" mode="aspectFit"></image>
+      <view class="btn-text">课程表管理</view>
+    </view>
+    
+    <!-- 书本 - 书籍管理 -->
+    <view 
+      class="floating-btn book-btn"
+      style="top: {{clickAreas.book.top}}; left: {{clickAreas.book.left}};"
+      bindtap="goToBook"
+    >
+      <image class="btn-bg-image" src="/images/btn.png" mode="aspectFit"></image>
+      <view class="btn-text">课本管理</view>
+    </view>
+    
+    <!-- 书包 - 开始整理 -->
+    <view 
+      class="floating-btn bag-btn"
+      style="top: {{clickAreas.bag.top}}; left: {{clickAreas.bag.left}};"
+      bindtap="quickPack"
+    >
+      <image class="btn-bg-image" src="/images/btn.png" mode="aspectFit"></image>
+      <view class="btn-text">开始整理</view>
+    </view>
+  </view>
+  
+  <!-- 内容层已移除，现在通过背景图片上的可点击区域进行操作 -->
+</view>
+
+

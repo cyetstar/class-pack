@@ -1,0 +1,308 @@
+.container {
+  position: relative;
+  min-height: 100vh;
+  width: 100%;
+  overflow: hidden;
+}
+
+/* 背景图片 */
+.bg-image {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  object-fit: cover;
+}
+
+/* 自定义导航栏 - 与背景融合 */
+.custom-navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  background: transparent; /* 透明背景，与背景图片融合 */
+  /* 可选：添加轻微的渐变遮罩，提高文字可读性 */
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.3) 0%,
+    transparent 100%
+  );
+}
+
+.navbar-content {
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 30rpx;
+  box-sizing: border-box;
+}
+
+.navbar-title {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #ffffff;
+  text-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.6); /* 文字阴影，提高可读性 */
+  letter-spacing: 2rpx;
+}
+
+/* 内容层 */
+.content {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  padding: 40rpx;
+  background: rgba(0, 0, 0, 0.2); /* 半透明遮罩，确保文字可读性 */
+}
+
+/* 背景图片上的浮动按钮 */
+.floating-buttons {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 50;
+  pointer-events: none;
+}
+
+.floating-btn {
+  position: absolute;
+  pointer-events: auto;
+  z-index: 51;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  /* 背景图尺寸 100x22，宽高比约 4.5:1 */
+  width: 300rpx;
+  height: 66rpx; /* 300 / 4.5 ≈ 66.7，保持宽高比 */
+  padding: 0;
+  border-radius: 10rpx;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  animation: float 3s ease-in-out infinite;
+  overflow: hidden;
+}
+
+/* 按钮背景图片 */
+.btn-bg-image {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  border-radius: 10rpx;
+}
+
+/* 按钮内容容器 */
+.btn-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 浮动动画 */
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(-10rpx) scale(1.02);
+  }
+}
+
+/* 不同按钮的动画延迟，形成错落有致的效果 */
+.schedule-btn {
+  animation-delay: 0s;
+}
+
+.book-btn {
+  animation-delay: 0.5s;
+}
+
+.bag-btn {
+  animation-delay: 1s;
+}
+
+/* 按钮图标 */
+.btn-icon {
+  font-size: 60rpx;
+  margin-bottom: 10rpx;
+  animation: pulse 2s ease-in-out infinite;
+  position: relative;
+  z-index: 2;
+  filter: drop-shadow(
+    0 1rpx 2rpx rgba(255, 255, 255, 0.5)
+  ); /* 添加阴影提高可见性 */
+}
+
+/* 脉冲动画 */
+@keyframes pulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.1);
+    opacity: 0.9;
+  }
+}
+
+/* 按钮文字 */
+.btn-text {
+  font-size: 34rpx;
+  color: #222222; /* 深紫色，在粉色背景上更清晰 */
+  font-weight: 600;
+  text-align: center;
+  white-space: nowrap;
+  text-shadow: 0 2rpx 3rpx rgba(255, 255, 255, 0.8); /* 白色阴影提高可读性 */
+  position: relative;
+  z-index: 2;
+  margin-top: -15px;
+  margin-left: -10px;
+  line-height: 1.2;
+}
+
+/* 发光效果 */
+.btn-glow {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 100%;
+  height: 100%;
+  border-radius: 20rpx;
+  background: radial-gradient(
+    circle,
+    rgba(74, 144, 226, 0.3) 0%,
+    transparent 70%
+  );
+  opacity: 0;
+  animation: glow 2s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* 发光动画 */
+@keyframes glow {
+  0%,
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.1);
+  }
+}
+
+/* 按钮点击效果 */
+.floating-btn:active {
+  transform: translateY(-5rpx) scale(0.95);
+  opacity: 0.9;
+}
+
+/* 按钮悬停效果（小程序不支持，但保留样式） */
+.floating-btn:hover {
+  transform: translateY(-8rpx) scale(1.05);
+}
+
+/* 支持绝对定位的菜单项（用于后续添加的小图片入口） */
+.menu-item-absolute {
+  position: absolute;
+  z-index: 10;
+  cursor: pointer;
+}
+
+.menu-item-absolute:active {
+  transform: scale(0.95);
+  opacity: 0.8;
+}
+
+.header {
+  text-align: center;
+  margin: 40rpx 0 60rpx;
+}
+
+.subtitle {
+  display: block;
+  font-size: 28rpx;
+  color: #ffffff;
+  text-shadow: 0 2rpx 6rpx rgba(0, 0, 0, 0.5);
+}
+
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 30rpx;
+  margin-bottom: 60rpx;
+}
+
+.menu-item {
+  background: rgba(255, 255, 255, 0.95); /* 半透明白色背景 */
+  border-radius: 20rpx;
+  padding: 40rpx 20rpx;
+  text-align: center;
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.2);
+  transition: all 0.3s;
+  backdrop-filter: blur(10rpx); /* 毛玻璃效果 */
+}
+
+.menu-item:active {
+  transform: scale(0.95);
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.3);
+  background: rgba(255, 255, 255, 0.85);
+}
+
+.menu-icon {
+  width: 80rpx;
+  height: 80rpx;
+  margin-bottom: 20rpx;
+}
+
+.menu-text {
+  display: block;
+  font-size: 28rpx;
+  color: #333;
+  font-weight: 500;
+}
+
+.quick-action {
+  background: rgba(74, 144, 226, 0.9); /* 半透明蓝色背景 */
+  border-radius: 20rpx;
+  padding: 40rpx;
+  text-align: center;
+  backdrop-filter: blur(10rpx);
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.2);
+}
+
+.quick-title {
+  font-size: 32rpx;
+  color: white;
+  margin-bottom: 30rpx;
+  font-weight: bold;
+  text-shadow: 0 2rpx 4rpx rgba(0, 0, 0, 0.3);
+}
+
+.quick-btn {
+  background: white;
+  border-radius: 12rpx;
+  padding: 30rpx;
+  font-size: 32rpx;
+  color: #8b4513;
+  font-weight: bold;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.15);
+}
+
+.quick-btn:active {
+  background: #f0f0f0;
+  transform: scale(0.98);
+}

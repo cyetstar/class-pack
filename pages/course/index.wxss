@@ -1,0 +1,161 @@
+.container {
+  position: relative;
+  min-height: 100vh;
+  overflow: hidden;
+}
+
+/* 背景图片 */
+.bg-image {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  object-fit: cover;
+  opacity: 0.3;
+}
+
+/* 内容层 */
+.content {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  padding: 20rpx;
+  max-width: 750rpx;
+  margin: 0 auto;
+}
+
+.day-tabs {
+  display: flex;
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 12rpx;
+  padding: 10rpx;
+  margin-bottom: 30rpx;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.2);
+  backdrop-filter: blur(10rpx);
+}
+
+.tab-item {
+  flex: 1;
+  text-align: center;
+  padding: 20rpx 0;
+  font-size: 28rpx;
+  color: #666;
+  border-radius: 8rpx;
+  transition: all 0.3s;
+}
+
+.tab-item.active {
+  background: #ffe082; /* 淡黄色 */
+  color: #8b4513; /* 深棕色文字 */
+  font-weight: bold;
+}
+
+.course-list {
+  margin-bottom: 30rpx;
+}
+
+.course-item {
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 12rpx;
+  padding: 30rpx;
+  margin-bottom: 20rpx;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.2);
+  backdrop-filter: blur(10rpx);
+}
+
+.course-info {
+  flex: 1;
+  display: flex;
+  align-items: center;
+}
+
+.course-index {
+  font-size: 24rpx;
+  color: #999;
+  margin-right: 20rpx;
+  min-width: 80rpx;
+}
+
+.picker {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 15rpx 20rpx;
+  background: rgba(255, 224, 130, 0.3); /* 淡黄色半透明背景 */
+  border-radius: 8rpx;
+}
+
+.course-name {
+  font-size: 28rpx;
+  color: #333;
+}
+
+.course-name:empty::before {
+  content: "选择科目";
+  color: #999;
+}
+
+.picker-arrow {
+  font-size: 20rpx;
+  color: #999;
+}
+
+.course-actions {
+  margin-left: 20rpx;
+}
+
+.action-btn {
+  padding: 10rpx 20rpx;
+  font-size: 24rpx;
+  border-radius: 6rpx;
+}
+
+.action-btn.delete {
+  color: #ff6b6b;
+  background: #ffe5e5;
+}
+
+.add-course {
+  background: rgba(255, 255, 255, 0.95);
+  border: 2rpx dashed #ffe082; /* 淡黄色边框 */
+  border-radius: 12rpx;
+  padding: 40rpx;
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #8b4513; /* 深棕色文字 */
+  backdrop-filter: blur(10rpx);
+}
+
+.add-icon {
+  font-size: 40rpx;
+  margin-right: 10rpx;
+}
+
+.add-text {
+  font-size: 28rpx;
+}
+
+.save-btn {
+  background: #ffe082; /* 淡黄色背景 */
+  color: #8b4513; /* 深棕色文字 */
+  text-align: center;
+  padding: 30rpx;
+  border-radius: 12rpx;
+  font-size: 32rpx;
+  font-weight: bold;
+  margin-top: 40rpx;
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.2);
+}
+
+.save-btn:active {
+  background: #ffd54f; /* 稍深的黄色 */
+  opacity: 0.9;
+}

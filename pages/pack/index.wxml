@@ -1,0 +1,106 @@
+<view class="container">
+  <!-- 背景图片层 -->
+  <image class="bg-image" src="/images/bg2.jpg" mode="aspectFill"></image>
+  
+  <!-- 内容层 -->
+  <view class="content">
+    <view class="day-tabs">
+      <view 
+        class="tab-item {{dayKey === 'monday' ? 'active' : ''}}"
+        bindtap="switchDay"
+        data-day="monday"
+      >
+        周一
+      </view>
+      <view 
+        class="tab-item {{dayKey === 'tuesday' ? 'active' : ''}}"
+        bindtap="switchDay"
+        data-day="tuesday"
+      >
+        周二
+      </view>
+      <view 
+        class="tab-item {{dayKey === 'wednesday' ? 'active' : ''}}"
+        bindtap="switchDay"
+        data-day="wednesday"
+      >
+        周三
+      </view>
+      <view 
+        class="tab-item {{dayKey === 'thursday' ? 'active' : ''}}"
+        bindtap="switchDay"
+        data-day="thursday"
+      >
+        周四
+      </view>
+      <view 
+        class="tab-item {{dayKey === 'friday' ? 'active' : ''}}"
+        bindtap="switchDay"
+        data-day="friday"
+      >
+        周五
+      </view>
+    </view>
+
+  <view class="book-list">
+    <view 
+      class="book-group"
+      wx:for="{{bookGroups}}"
+      wx:key="subject"
+    >
+      <view class="group-header">
+        <text class="group-subject">{{item.subject}}</text>
+        <text class="group-progress">{{item.packedCount}}/{{item.books.length}}</text>
+      </view>
+      <view class="group-books">
+        <view 
+          class="book-item {{book.packed ? 'packed' : ''}}"
+          wx:for="{{item.books}}"
+          wx:key="id"
+          wx:for-item="book"
+          wx:for-index="bookIndex"
+          bindtap="packBook"
+          data-group-index="{{index}}"
+          data-book-index="{{bookIndex}}"
+        >
+          <view class="book-content">
+            <image class="book-cover" src="{{book.cover || '/images/default-book.png'}}" mode="aspectFill"></image>
+            <text class="book-name">{{book.name}}</text>
+            <view class="pack-icon" wx:if="{{book.packed}}">✓</view>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+  </view>
+
+  <!-- 进度条 -->
+  <view class="progress-bar">
+    <view class="progress-fill" style="width: {{progress}}%"></view>
+    <text class="progress-text">{{packedCount}}/{{totalCount}}</text>
+  </view>
+
+  <!-- 完成提示动画 -->
+  <view class="success-modal {{showSuccess ? 'show' : ''}}">
+    <view class="success-content">
+      <view class="success-icon">🎉</view>
+      <text class="success-text">书籍带全，真棒！</text>
+      <text class="success-subtitle">所有书籍都已放入书包</text>
+      <view class="success-btn" bindtap="closeSuccess">确定</view>
+    </view>
+  </view>
+
+  <!-- 书本飞入动画容器 -->
+  <view class="animation-container">
+    <view 
+      class="flying-book {{item.flying ? 'flying' : ''}}"
+      wx:for="{{flyingBooks}}"
+      wx:key="id"
+      wx:for-item="item"
+      style="left: {{item.startX}}px; top: {{item.startY}}px; transform: translate({{item.flying ? item.deltaX : 0}}px, {{item.flying ? item.deltaY : 0}}px) scale({{item.flying ? 0.3 : 1}}) rotate({{item.flying ? 360 : 0}}deg); opacity: {{item.flying ? 0 : 1}};"
+    >
+      <image class="flying-cover" src="{{item.cover}}" mode="aspectFill"></image>
+    </view>
+  </view>
+</view>
+

@@ -1,0 +1,82 @@
+<view class="container">
+  <!-- 背景图片层 -->
+  <image class="bg-image" src="/images/bg2.jpg" mode="aspectFill"></image>
+  
+  <!-- 内容层 -->
+  <view class="content">
+    <view class="day-tabs">
+    <view 
+      class="tab-item {{currentDay === 'monday' ? 'active' : ''}}"
+      bindtap="switchDay"
+      data-day="monday"
+    >
+      周一
+    </view>
+    <view 
+      class="tab-item {{currentDay === 'tuesday' ? 'active' : ''}}"
+      bindtap="switchDay"
+      data-day="tuesday"
+    >
+      周二
+    </view>
+    <view 
+      class="tab-item {{currentDay === 'wednesday' ? 'active' : ''}}"
+      bindtap="switchDay"
+      data-day="wednesday"
+    >
+      周三
+    </view>
+    <view 
+      class="tab-item {{currentDay === 'thursday' ? 'active' : ''}}"
+      bindtap="switchDay"
+      data-day="thursday"
+    >
+      周四
+    </view>
+    <view 
+      class="tab-item {{currentDay === 'friday' ? 'active' : ''}}"
+      bindtap="switchDay"
+      data-day="friday"
+    >
+      周五
+    </view>
+  </view>
+
+  <view class="course-list">
+    <view 
+      class="course-item"
+      wx:for="{{courses}}"
+      wx:key="index"
+    >
+      <view class="course-info">
+        <text class="course-index">第{{index + 1}}节</text>
+        <picker 
+          mode="selector"
+          range="{{subjectList}}"
+          value="{{item.subjectIndex}}"
+          bindchange="onSubjectChange"
+          data-index="{{index}}"
+        >
+          <view class="picker">
+            <text class="course-name">{{item.subject || '选择科目'}}</text>
+            <text class="picker-arrow">▼</text>
+          </view>
+        </picker>
+      </view>
+      <view class="course-actions">
+        <text class="action-btn delete" bindtap="deleteCourse" data-index="{{index}}">删除</text>
+      </view>
+    </view>
+
+    <view class="add-course" bindtap="addCourse">
+      <text class="add-icon">+</text>
+      <text class="add-text">添加课程</text>
+    </view>
+  </view>
+
+    <view class="save-btn" bindtap="saveCourses">
+      <text>保存</text>
+    </view>
+  </view>
+</view>
+

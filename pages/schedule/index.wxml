@@ -1,0 +1,86 @@
+<view class="container">
+  <!-- 背景图片层 -->
+  <image class="bg-image" src="/images/bg2.jpg" mode="aspectFill"></image>
+  
+  <!-- 内容层 -->
+  <view class="content">
+    <view class="header">
+      <text class="title">课程表</text>
+      <text class="subtitle">查看任意一天的课程安排</text>
+    </view>
+
+  <view class="day-selector">
+    <picker 
+      mode="selector"
+      range="{{dayList}}"
+      value="{{selectedDayIndex}}"
+      bindchange="onDayChange"
+    >
+      <view class="day-picker">
+        <text class="day-text">{{selectedDay}}</text>
+        <text class="picker-arrow">▼</text>
+      </view>
+    </picker>
+  </view>
+
+  <view class="course-schedule">
+    <view 
+      class="schedule-item"
+      wx:for="{{schedule}}"
+      wx:key="index"
+    >
+      <view class="schedule-time">
+        <text class="time-text">第{{index + 1}}节</text>
+      </view>
+      <view class="schedule-course">
+        <text class="course-text">{{item.subject || '暂无课程'}}</text>
+      </view>
+    </view>
+
+    <view class="empty-state" wx:if="{{schedule.length === 0}}">
+      <text class="empty-icon">📅</text>
+      <text class="empty-text">这一天还没有安排课程</text>
+      <text class="empty-hint">去课程录入页面添加课程吧</text>
+    </view>
+  </view>
+
+  <view class="book-list-section">
+    <view class="section-title">
+      <text>今日所需书籍</text>
+    </view>
+    <view class="book-groups">
+      <view 
+        class="book-group"
+        wx:for="{{bookGroups}}"
+        wx:key="subject"
+      >
+        <view class="group-header">
+          <text class="group-subject">{{item.subject}}</text>
+          <text class="group-count">{{item.books.length}}本</text>
+        </view>
+        <view class="group-books">
+          <view 
+            class="book-card"
+            wx:for="{{item.books}}"
+            wx:key="id"
+            wx:for-item="book"
+          >
+            <image class="book-cover" src="{{book.cover || '/images/default-book.png'}}" mode="aspectFill"></image>
+            <text class="book-name">{{book.name}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view class="empty-state" wx:if="{{bookGroups.length === 0}}">
+      <text class="empty-icon">📚</text>
+      <text class="empty-text">今天不需要带书</text>
+    </view>
+  </view>
+
+    <view class="action-btn" bindtap="goToPack">
+      <text>开始整理书包</text>
+    </view>
+  </view>
+</view>
+

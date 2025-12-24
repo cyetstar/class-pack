@@ -78,6 +78,7 @@
   <view class="progress-bar">
     <view class="progress-fill" style="width: {{progress}}%"></view>
     <text class="progress-text">{{packedCount}}/{{totalCount}}</text>
+    <image class="bag-icon" src="/images/bag.png" mode="aspectFit"></image>
   </view>
 
   <!-- 完成提示动画 -->

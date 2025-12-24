@@ -267,8 +267,16 @@ Page({
     this.setData({
       showSuccess: false
     });
-    // 重置打包状态
-    this.loadBooks();
+    // 返回到首页
+    wx.reLaunch({
+      url: '/pages/index/index',
+      success: () => {
+        console.log('已返回首页');
+      },
+      fail: (err) => {
+        console.error('返回首页失败', err);
+      }
+    });
   }
 });
 

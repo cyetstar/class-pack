@@ -1,12 +1,14 @@
 // API 工具类
-const API = {
-  // DeepSeek API配置
-  deepseekAPIKey: "sk-d89c14e9614746bc8d468617fe7765ed",
-  deepseekAPIURL: "https://api.deepseek.com/v1/chat/completions",
+const config = require("./config.js");
 
-  // 百度OCR配置（需要根据实际情况配置）
-  baiduOCRAPIKey: "6KzfSIZr2xJohEPB3xAr7U4S", // 请替换为实际的百度API Key
-  baiduOCRSecretKey: "pFRojvUkSEkj47EYzd4ahwV2mczCc03C", // 请替换为实际的百度Secret Key
+const API = {
+  // DeepSeek API配置（从配置文件读取）
+  deepseekAPIKey: config.deepseekAPIKey,
+  deepseekAPIURL: config.deepseekAPIURL,
+
+  // 百度OCR配置（从配置文件读取）
+  baiduOCRAPIKey: config.baiduOCRAPIKey,
+  baiduOCRSecretKey: config.baiduOCRSecretKey,
   baiduOCRAccessToken: "", // Access Token缓存
   baiduOCRAccessTokenExpire: 0, // Access Token过期时间
 

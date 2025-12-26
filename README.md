@@ -52,7 +52,9 @@ class-pack/
 │   └── pack/            # 整理书包页面
 ├── utils/                # 工具类
 │   ├── storage.js       # 数据存储工具
-│   └── ocr.js           # OCR识别工具
+│   ├── api.js           # API调用工具（OCR和DeepSeek）
+│   ├── config.js        # API配置文件（包含密钥）
+│   └── config.example.js # API配置模板
 └── images/               # 图片资源（需要自行添加）
 ```
 
@@ -62,31 +64,72 @@ class-pack/
 - 在 `project.config.json` 中配置你的小程序 AppID
 - 在微信开发者工具中导入项目
 
-### 2. 添加图片资源
+### 2. API配置
+
+小程序使用了以下第三方API服务，需要配置API密钥：
+
+#### 配置步骤
+
+1. **复制配置文件模板**
+   ```bash
+   cp utils/config.example.js utils/config.js
+   ```
+
+2. **编辑配置文件**
+   
+   打开 `utils/config.js`，填入你的API密钥：
+   
+   ```javascript
+   module.exports = {
+     // DeepSeek API配置
+     deepseekAPIKey: "your-deepseek-api-key-here",
+     deepseekAPIURL: "https://api.deepseek.com/v1/chat/completions",
+   
+     // 百度OCR配置
+     baiduOCRAPIKey: "your-baidu-ocr-api-key-here",
+     baiduOCRSecretKey: "your-baidu-ocr-secret-key-here",
+   };
+   ```
+
+3. **获取API密钥**
+   
+   - **DeepSeek API**：访问 [DeepSeek官网](https://www.deepseek.com/) 注册账号并获取API密钥
+   - **百度OCR API**：访问 [百度智能云](https://cloud.baidu.com/) 开通文字识别服务并获取API Key和Secret Key
+
+4. **配置小程序合法域名**
+   
+   在微信公众平台配置以下合法域名：
+   - `https://api.deepseek.com` - DeepSeek API
+   - `https://aip.baidubce.com` - 百度OCR API
+
+⚠️ **重要提示**：
+- `utils/config.js` 文件包含敏感信息，已在 `.gitignore` 中，不会被提交到版本控制
+- 请妥善保管你的API密钥，不要泄露给他人
+- 建议定期更换API密钥以提高安全性
+
+### 3. 添加图片资源
 需要在 `images/` 目录下添加以下图片（或使用占位符）：
-- `home.png` / `home-active.png` - 首页图标
-- `schedule.png` / `schedule-active.png` - 课程表图标
-- `book.png` / `book-active.png` - 书籍管理图标
-- `course.png` - 课程图标
+- `bg.jpg` - 首页背景图
+- `bg2.jpg` - 内页背景图
+- `btn.png` - 按钮背景图
 - `bag.png` - 书包图标
 - `default-book.png` - 默认书籍封面
 
-### 3. OCR识别配置
-当前 `utils/ocr.js` 中使用的是模拟数据。实际使用时需要：
-- 接入真实的OCR API（如腾讯云OCR、百度OCR等）
-- 在 `utils/ocr.js` 中实现真实的API调用
+### 4. OCR识别功能
+小程序使用百度OCR进行图片文字识别，然后通过DeepSeek API进行语义分析，自动提取书籍名称和课程信息。配置好API密钥后即可使用拍照识别功能。
 
-### 4. 数据存储
+### 5. 数据存储
 所有数据使用微信小程序的本地存储：
 - 课程数据：`courses` key
 - 书籍数据：`books` key
 
 ## 开发注意事项
 
-1. **OCR识别**：当前为模拟实现，实际使用时需要接入真实OCR服务
-2. **图片资源**：需要添加实际的图标和占位图片
-3. **动画效果**：使用了CSS3动画，在不同设备上可能需要调整
-4. **数据持久化**：使用本地存储，清除小程序数据会丢失所有信息
+1. **API配置**：必须配置 `utils/config.js` 文件中的API密钥，否则拍照识别功能无法使用
+2. **合法域名**：需要在微信公众平台配置API服务的合法域名，否则在真机上无法调用API
+3. **图片资源**：需要添加实际的图标和占位图片
+4. **动画效果**：使用了CSS3动画，在不同设备上可能需要调整
+5. **数据持久化**：使用本地存储，清除小程序数据会丢失所有信息
 
 ## 功能扩展建议
 
